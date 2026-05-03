@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Index_Name__c</fullName>
+    <label>Index Name</label>
+    <description>Name of the market index that triggered this alert (e.g., NIFTY 50, SENSEX, Bank Nifty)</description>
+    <inlineHelpText>Enter the name of the market index or indicator that experienced significant movement (e.g., NIFTY 50, SENSEX, Bank Nifty)</inlineHelpText>
+    <type>Text</type>
+    <length>100</length>
+    <required>false</required>
+</CustomField>

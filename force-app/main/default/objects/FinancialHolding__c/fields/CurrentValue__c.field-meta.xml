@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CurrentValue__c</fullName>
+    <label>Current Value</label>
+    <description>Current market value of this financial holding, used in Data Cloud SQL calculations for portfolio analytics and exposure analysis</description>
+    <inlineHelpText>The current market value of this holding based on latest market prices. This field is used by Data Cloud for portfolio calculations and exposure metrics.</inlineHelpText>
+    <type>Currency</type>
+    <precision>18</precision>
+    <scale>2</scale>
+    <required>false</required>
+</CustomField>

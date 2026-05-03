@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Event_Time__c</fullName>
+    <label>Event Time</label>
+    <description>Timestamp when the market event occurred, used for alert tracking and historical analysis</description>
+    <inlineHelpText>Enter the date and time when the market event occurred. This helps track when the alert was triggered and for historical reporting.</inlineHelpText>
+    <type>DateTime</type>
+    <required>false</required>
+</CustomField>

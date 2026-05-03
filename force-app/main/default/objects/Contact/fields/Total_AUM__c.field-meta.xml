@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_AUM__c</fullName>
+    <label>Total AUM</label>
+    <description>Total Assets Under Management for this client, synchronized from related FinancialAccount records</description>
+    <inlineHelpText>Total value of all assets managed for this client. This field is automatically synchronized from FinancialAccount records.</inlineHelpText>
+    <type>Currency</type>
+    <precision>18</precision>
+    <scale>2</scale>
+    <required>false</required>
+</CustomField>

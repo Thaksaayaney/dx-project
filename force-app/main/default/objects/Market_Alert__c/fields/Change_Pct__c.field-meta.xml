@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Change_Pct__c</fullName>
+    <label>Change Percent</label>
+    <description>Percentage change in the market index or indicator that triggered this alert</description>
+    <inlineHelpText>Enter the percentage change (e.g., -3.25 for a 3.25% decline, +2.5 for a 2.5% increase). Use positive values for gains and negative for losses.</inlineHelpText>
+    <type>Number</type>
+    <precision>18</precision>
+    <scale>2</scale>
+    <required>false</required>
+</CustomField>

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Financial Goal</label>
+    <pluralLabel>Financial Goals</pluralLabel>
+    <description>Object used to track and manage client financial goals such as education funding, retirement planning, and other milestones.</description>
+    <nameField>
+        <label>Goal Name</label>
+        <type>Text</type>
+    </nameField>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+    <enableActivities>true</enableActivities>
+    <enableHistory>true</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <fields>
+        <fullName>Client__c</fullName>
+        <label>Client</label>
+        <type>Lookup</type>
+        <required>false</required>
+        <referenceTo>Account</referenceTo>
+        <relationshipLabel>Financial Goals</relationshipLabel>
+        <relationshipName>Financial_Goals</relationshipName>
+    </fields>
+    <fields>
+        <fullName>Goal_Type__c</fullName>
+        <label>Goal Type</label>
+        <type>Picklist</type>
+        <required>false</required>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Retirement</fullName>
+                    <default>false</default>
+                    <label>Retirement</label>
+                </value>
+                <value>
+                    <fullName>Education</fullName>
+                    <default>false</default>
+                    <label>Education</label>
+                </value>
+                <value>
+                    <fullName>Home Purchase</fullName>
+                    <default>false</default>
+                    <label>Home Purchase</label>
+                </value>
+                <value>
+                    <fullName>Wedding</fullName>
+                    <default>false</default>
+                    <label>Wedding</label>
+                </value>
+                <value>
+                    <fullName>Emergency Fund</fullName>
+                    <default>false</default>
+                    <label>Emergency Fund</label>
+                </value>
+                <value>
+                    <fullName>Wealth Creation</fullName>
+                    <default>false</default>
+                    <label>Wealth Creation</label>
+                </value>
+                <value>
+                    <fullName>Other</fullName>
+                    <default>false</default>
+                    <label>Other</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Target_Amount__c</fullName>
+        <label>Target Amount</label>
+        <type>Currency</type>
+        <required>false</required>
+        <precision>18</precision>
+        <scale>2</scale>
+    </fields>
+    <fields>
+        <fullName>Current_Amount__c</fullName>
+        <label>Current Amount</label>
+        <type>Currency</type>
+        <required>false</required>
+        <precision>18</precision>
+        <scale>2</scale>
+    </fields>
+    <fields>
+        <fullName>Target_Date__c</fullName>
+        <label>Target Date</label>
+        <type>Date</type>
+        <required>false</required>
+    </fields>
+    <fields>
+        <fullName>Start_Date__c</fullName>
+        <label>Start Date</label>
+        <type>Date</type>
+        <required>false</required>
+    </fields>
+    <fields>
+        <fullName>Progress_Percentage__c</fullName>
+        <label>Progress %</label>
+        <type>Percent</type>
+        <required>false</required>
+        <precision>5</precision>
+        <scale>2</scale>
+        <formula>IF(Target_Amount__c &gt; 0, (Current_Amount__c / Target_Amount__c), 0)</formula>
+    </fields>
+    <fields>
+        <fullName>Status__c</fullName>
+        <label>Status</label>
+        <type>Picklist</type>
+        <required>false</required>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Planning</fullName>
+                    <default>false</default>
+                    <label>Planning</label>
+                </value>
+                <value>
+                    <fullName>In Progress</fullName>
+                    <default>true</default>
+                    <label>In Progress</label>
+                </value>
+                <value>
+                    <fullName>On Track</fullName>
+                    <default>false</default>
+                    <label>On Track</label>
+                </value>
+                <value>
+                    <fullName>Behind Schedule</fullName>
+                    <default>false</default>
+                    <label>Behind Schedule</label>
+                </value>
+                <value>
+                    <fullName>Achieved</fullName>
+                    <default>false</default>
+                    <label>Achieved</label>
+                </value>
+                <value>
+                    <fullName>Cancelled</fullName>
+                    <default>false</default>
+                    <label>Cancelled</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Priority__c</fullName>
+        <label>Priority</label>
+        <type>Picklist</type>
+        <required>false</required>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>High</fullName>
+                    <default>false</default>
+                    <label>High</label>
+                </value>
+                <value>
+                    <fullName>Medium</fullName>
+                    <default>true</default>
+                    <label>Medium</label>
+                </value>
+                <value>
+                    <fullName>Low</fullName>
+                    <default>false</default>
+                    <label>Low</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Description__c</fullName>
+        <label>Description</label>
+        <type>LongTextArea</type>
+        <required>false</required>
+        <length>32768</length>
+        <visibleLines>5</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Monthly_Contribution__c</fullName>
+        <label>Monthly Contribution</label>
+        <type>Currency</type>
+        <required>false</required>
+        <precision>18</precision>
+        <scale>2</scale>
+    </fields>
+</CustomObject>

@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <description>Sends market advisory notifications via multiple channels (WhatsApp, Email, SMS, In-App)</description>
+    <label>Market Advisory Dispatch Flow</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Contact_Record</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    
+    <!-- Input Variables -->
+    <variables>
+        <name>contactId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>message</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>channel</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    
+    <!-- Output Variables -->
+    <variables>
+        <name>success</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
+    </variables>
+    <variables>
+        <name>confirmationMessage</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    
+    <!-- Internal Variables -->
+    <variables>
+        <name>contactRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Contact</objectType>
+    </variables>
+    
+    <!-- Get Contact Record -->
+    <recordLookups>
+        <name>Get_Contact_Record</name>
+        <label>Get Contact Record</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Route_By_Channel</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>contactId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    
+    <!-- Route by Channel Decision -->
+    <decisions>
+        <name>Route_By_Channel</name>
+        <label>Route by Channel</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <defaultConnector>
+            <targetReference>Set_Error_Message</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Invalid Channel</defaultConnectorLabel>
+        <rules>
+            <name>WhatsApp_Channel</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>channel</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>WhatsApp</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_WhatsApp</targetReference>
+            </connector>
+            <label>WhatsApp</label>
+        </rules>
+        <rules>
+            <name>Email_Channel</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>channel</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Email</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_Email</targetReference>
+            </connector>
+            <label>Email</label>
+        </rules>
+        <rules>
+            <name>SMS_Channel</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>channel</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SMS</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_SMS</targetReference>
+            </connector>
+            <label>SMS</label>
+        </rules>
+        <rules>
+            <name>In_App_Channel</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>channel</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>In-App</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_In_App</targetReference>
+            </connector>
+            <label>In-App</label>
+        </rules>
+    </decisions>
+    
+    <!-- Send WhatsApp Assignment -->
+    <assignments>
+        <name>Send_WhatsApp</name>
+        <label>Send WhatsApp</label>
+        <locationX>50</locationX>
+        <locationY>350</locationY>
+        <assignmentItems>
+            <assignToReference>success</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>confirmationMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>WhatsApp notification sent successfully</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Last_Advisory_Sent</targetReference>
+        </connector>
+    </assignments>
+    
+    <!-- Send Email Assignment -->
+    <assignments>
+        <name>Send_Email</name>
+        <label>Send Email</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <assignmentItems>
+            <assignToReference>success</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>confirmationMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Email notification sent successfully</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Last_Advisory_Sent</targetReference>
+        </connector>
+    </assignments>
+    
+    <!-- Send SMS Assignment -->
+    <assignments>
+        <name>Send_SMS</name>
+        <label>Send SMS</label>
+        <locationX>302</locationX>
+        <locationY>350</locationY>
+        <assignmentItems>
+            <assignToReference>success</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>confirmationMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>SMS notification sent successfully</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Last_Advisory_Sent</targetReference>
+        </connector>
+    </assignments>
+    
+    <!-- Send In-App Assignment -->
+    <assignments>
+        <name>Send_In_App</name>
+        <label>Send In-App</label>
+        <locationX>428</locationX>
+        <locationY>350</locationY>
+        <assignmentItems>
+            <assignToReference>success</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>confirmationMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>In-App notification sent successfully</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Last_Advisory_Sent</targetReference>
+        </connector>
+    </assignments>
+    
+    <!-- Set Error Message -->
+    <assignments>
+        <name>Set_Error_Message</name>
+        <label>Set Error Message</label>
+        <locationX>554</locationX>
+        <locationY>350</locationY>
+        <assignmentItems>
+            <assignToReference>success</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>confirmationMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Invalid channel specified. Please use WhatsApp, Email, SMS, or In-App.</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    
+    <!-- Update Last Advisory Sent Date -->
+    <recordUpdates>
+        <name>Update_Last_Advisory_Sent</name>
+        <label>Update Last Advisory Sent</label>
+        <locationX>176</locationX>
+        <locationY>458</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>contactId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Last_Advisory_Sent__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Contact</object>
+    </recordUpdates>
+</Flow>

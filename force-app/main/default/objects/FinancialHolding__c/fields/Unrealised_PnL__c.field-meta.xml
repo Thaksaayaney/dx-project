@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unrealised_PnL__c</fullName>
+    <label>Unrealised PnL</label>
+    <description>Unrealized Profit and Loss for this holding, populated in real-time from market data feed for portfolio performance tracking</description>
+    <inlineHelpText>Shows the current unrealized gain or loss on this holding based on live market prices. Positive values indicate gains, negative values indicate losses.</inlineHelpText>
+    <type>Currency</type>
+    <precision>18</precision>
+    <scale>2</scale>
+    <required>false</required>
+</CustomField>

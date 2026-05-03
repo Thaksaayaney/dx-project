@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WhatsApp_OptIn__c</fullName>
+    <label>WhatsApp Opt-In</label>
+    <description>REQUIRED gating field for WhatsApp messaging - indicates whether client has opted in to receive WhatsApp communications</description>
+    <inlineHelpText>Check this box only if the client has explicitly consented to receive WhatsApp messages. This is required before sending any WhatsApp communications.</inlineHelpText>
+    <type>Checkbox</type>
+    <defaultValue>false</defaultValue>
+</CustomField>

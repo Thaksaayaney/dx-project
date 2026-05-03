@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Active__c</fullName>
+    <label>Is Active</label>
+    <description>Indicates whether this market alert is currently active and should trigger client notifications</description>
+    <inlineHelpText>Check this box to keep the alert active. Uncheck to deactivate the alert and stop it from triggering client communications.</inlineHelpText>
+    <type>Checkbox</type>
+    <defaultValue>true</defaultValue>
+</CustomField>

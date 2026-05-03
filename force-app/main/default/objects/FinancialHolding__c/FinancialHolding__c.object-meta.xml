@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Financial Holding</label>
+    <pluralLabel>Financial Holdings</pluralLabel>
+    <description>Object used to track and manage individual securities and mutual funds in client portfolios.</description>
+    <nameField>
+        <label>Holding Number</label>
+        <type>AutoNumber</type>
+        <displayFormat>FH-{00000}</displayFormat>
+        <startingNumber>1</startingNumber>
+    </nameField>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>ControlledByParent</sharingModel>
+    <visibility>Public</visibility>
+    <enableActivities>true</enableActivities>
+    <enableHistory>true</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <fields>
+        <fullName>Financial_Account__c</fullName>
+        <label>Financial Account</label>
+        <type>MasterDetail</type>
+        <required>true</required>
+        <referenceTo>FinancialAccount__c</referenceTo>
+        <relationshipLabel>Financial Holdings</relationshipLabel>
+        <relationshipName>Financial_Holdings</relationshipName>
+        <reparentableMasterDetail>false</reparentableMasterDetail>
+        <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    </fields>
+    <fields>
+        <fullName>Security_Name__c</fullName>
+        <label>Security Name</label>
+        <type>Text</type>
+        <required>true</required>
+        <length>255</length>
+    </fields>
+    <fields>
+        <fullName>Security_Type__c</fullName>
+        <label>Security Type</label>
+        <type>Picklist</type>
+        <required>false</required>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Equity</fullName>
+                    <default>false</default>
+                    <label>Equity</label>
+                </value>
+                <value>
+                    <fullName>Mutual Fund</fullName>
+                    <default>false</default>
+                    <label>Mutual Fund</label>
+                </value>
+                <value>
+                    <fullName>Bond</fullName>
+                    <default>false</default>
+                    <label>Bond</label>
+                </value>
+                <value>
+                    <fullName>ETF</fullName>
+                    <default>false</default>
+                    <label>ETF</label>
+                </value>
+                <value>
+                    <fullName>Derivative</fullName>
+                    <default>false</default>
+                    <label>Derivative</label>
+                </value>
+                <value>
+                    <fullName>Fixed Deposit</fullName>
+                    <default>false</default>
+                    <label>Fixed Deposit</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Symbol__c</fullName>
+        <label>Symbol</label>
+        <type>Text</type>
+        <required>false</required>
+        <length>50</length>
+    </fields>
+    <fields>
+        <fullName>Quantity__c</fullName>
+        <label>Quantity</label>
+        <type>Number</type>
+        <required>false</required>
+        <precision>18</precision>
+        <scale>4</scale>
+    </fields>
+    <fields>
+        <fullName>Purchase_Price__c</fullName>
+        <label>Purchase Price</label>
+        <type>Currency</type>
+        <required>false</required>
+        <precision>18</precision>
+        <scale>2</scale>
+    </fields>
+    <fields>
+        <fullName>Current_Price__c</fullName>
+        <label>Current Price</label>
+        <type>Currency</type>
+        <required>false</required>
+        <precision>18</precision>
+        <scale>2</scale>
+    </fields>
+    <fields>
+        <fullName>Market_Value__c</fullName>
+        <label>Market Value</label>
+        <type>Currency</type>
+        <required>false</required>
+        <precision>18</precision>
+        <scale>2</scale>
+        <formula>Quantity__c * Current_Price__c</formula>
+    </fields>
+    <fields>
+        <fullName>Purchase_Date__c</fullName>
+        <label>Purchase Date</label>
+        <type>Date</type>
+        <required>false</required>
+    </fields>
+    <fields>
+        <fullName>Gain_Loss__c</fullName>
+        <label>Gain/Loss</label>
+        <type>Currency</type>
+        <required>false</required>
+        <precision>18</precision>
+        <scale>2</scale>
+        <formula>(Current_Price__c - Purchase_Price__c) * Quantity__c</formula>
+    </fields>
+    <fields>
+        <fullName>Gain_Loss_Percentage__c</fullName>
+        <label>Gain/Loss %</label>
+        <type>Percent</type>
+        <required>false</required>
+        <precision>5</precision>
+        <scale>2</scale>
+        <formula>IF(Purchase_Price__c &gt; 0, ((Current_Price__c - Purchase_Price__c) / Purchase_Price__c), 0)</formula>
+    </fields>
+</CustomObject>

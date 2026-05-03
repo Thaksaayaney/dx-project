@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Prompt xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>Market Advisory Template</masterLabel>
+    <promptVersions>
+        <promptVersion>
+            <label>Market Advisory Template v1</label>
+            <status>Published</status>
+            <templateVersion>1</templateVersion>
+            <versionNumber>1</versionNumber>
+        </promptVersion>
+    </promptVersions>
+    <templateVersions>
+        <templateVersion>
+            <body>You are a professional financial advisor writing personalized advisory messages to clients about market events.
+
+Client Information:
+- Client Name: {!$Input:clientName}
+- Risk Profile: {!$Input:riskProfile}
+
+Market Event Details:
+- Event Description: {!$Input:marketEvent}
+- Impact Severity: {!$Input:impactSeverity}
+
+Task:
+Generate a professional, personalized advisory message (3-4 paragraphs) that:
+
+1. Opens with a professional greeting addressing the client by name
+2. Explains the market event clearly in language appropriate for their risk profile
+3. Describes the potential impact on their portfolio based on the severity level
+4. Provides reassurance and actionable next steps tailored to their risk profile
+5. Closes with an invitation to discuss further if needed
+
+Tone Guidelines:
+- For Conservative risk profiles: Emphasize stability, caution, and risk mitigation
+- For Moderate risk profiles: Balance between caution and opportunity
+- For Aggressive risk profiles: Focus on long-term strategy and opportunities
+
+- For High severity: Express understanding of concern, emphasize proactive monitoring
+- For Medium severity: Acknowledge the event, maintain measured perspective
+- For Low severity: Provide context, reassure about portfolio resilience
+
+Keep the message professional, clear, and under 250 words.</body>
+            <inputVariables>
+                <inputVariable>
+                    <name>clientName</name>
+                    <definition>Client's name</definition>
+                </inputVariable>
+                <inputVariable>
+                    <name>marketEvent</name>
+                    <definition>Description of the market event</definition>
+                </inputVariable>
+                <inputVariable>
+                    <name>impactSeverity</name>
+                    <definition>Impact severity level (High, Medium, Low)</definition>
+                </inputVariable>
+                <inputVariable>
+                    <name>riskProfile</name>
+                    <definition>Client's risk profile</definition>
+                </inputVariable>
+            </inputVariables>
+            <primaryModel>sfdc_ai__DefaultOpenAIGPT4Omni</primaryModel>
+            <versionNumber>1</versionNumber>
+        </templateVersion>
+    </templateVersions>
+</Prompt>

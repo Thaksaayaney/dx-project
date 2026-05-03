@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Market_Impact_Flag__c</fullName>
+    <label>Market Impact Flag</label>
+    <description>Boolean flag set by Data Cloud activation when market conditions impact this holding, triggering advisory workflows</description>
+    <inlineHelpText>This field is automatically set by Data Cloud when market events affect this holding. When checked, advisory communications may be triggered.</inlineHelpText>
+    <type>Checkbox</type>
+    <defaultValue>false</defaultValue>
+</CustomField>

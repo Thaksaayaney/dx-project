@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Agentforce_Segment__c</fullName>
+    <label>Agentforce Segment</label>
+    <description>Client segment name populated by Data Cloud for targeted Agentforce interactions and personalized advisory delivery</description>
+    <inlineHelpText>This field is automatically populated by Data Cloud with the client's segment classification (e.g., High-Value IT Investors, Conservative Balanced Portfolio)</inlineHelpText>
+    <type>Text</type>
+    <length>255</length>
+    <required>false</required>
+</CustomField>
